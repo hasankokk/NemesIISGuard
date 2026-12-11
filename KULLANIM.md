@@ -6,6 +6,14 @@ Tek dosyalık, bağımlılıksız bir Windows aracı: `NemesIISGuard.exe`. Sunuc
 - **Bu derlemenin SHA-256 özeti:** `5cb8d5118dde16e1398cd1a20b32b4a3f1db570238a668e4df7094b2de5f94c6`
 - **Yama ve gösterge verisi:** 10 Aralık 2026, 22:30 UTC itibarıyla.
 
+> [!IMPORTANT]
+> **Sunucu, Microsoft'un CVE-2026-105519 güncellemesini alana kadar güncellemeye devam edin.**
+> 8 Aralık 2026 .NET Framework güncellemesi NemesIIS'i (CVE-2026-142748) kapatır, ama gereken son güncelleme o değildir. CVE-2026-105519 ayrı bir IIS açığıdır, o da istismar ediliyor ve Microsoft bunu 10 Aralık 2026'da yayımladığı bant dışı güncellemeyle kapattı. Üçüncüsü olan CVE-2026-145705 ("iis2bleed", HTTP.sys) ise Aralık 2026 Windows toplu güncellemesiyle kapanır.
+>
+> Sunucu ancak Windows Update'te bekleyen güncelleme kalmadığında tamamdır: kurun, yeniden başlatın, tekrar denetleyin ve CVE-2026-105519 güncellemesi kurulana kadar yineleyin. Windows sürümünüze ait KB numarasını [Microsoft Güvenlik Güncelleştirme Kılavuzu](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519)'ndan doğrulayın.
+>
+> **Bu araç yalnızca NemesIIS düzeltmesini doğrular.** `YAMALI` sonucu CVE-2026-105519 ve CVE-2026-145705 hakkında bir şey söylemez. Bekleyenleri görmek için `.\NemesIISGuard.exe scan --check-updates`, kurmak için `.\NemesIISGuard.exe fix --patch-all --reboot` çalıştırın; her yeniden başlatmadan sonra tekrarlayın.
+
 ## Hızlı başlangıç
 
 1. `NemesIISGuard.exe` dosyasını sunucuya kopyalayın.
