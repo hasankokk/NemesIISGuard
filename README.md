@@ -1,6 +1,14 @@
 # NemesIISGuard
 
-A single-file, dependency-free Windows tool for **CVE-2026-105519 / CVE-2026-142748 (NemesIIS)** — the unauthenticated remote code execution flaw in classic ASP.NET on IIS. It checks the patch state of a server, hunts for signs of attack, applies remediation steps, and keeps watch continuously.
+A single-file, dependency-free Windows tool for **CVE-2026-142748 (NemesIIS)** — the unauthenticated remote code execution flaw in classic ASP.NET on IIS. It checks the patch state of a server, hunts for signs of attack, applies remediation steps, and keeps watch continuously.
+
+> [!IMPORTANT]
+> **Keep updating until the server has Microsoft's update for CVE-2026-105519.**
+> The 8 December 2026 .NET Framework update closes NemesIIS (CVE-2026-142748), but it is not the last update you need. CVE-2026-105519 is a separate IIS vulnerability that is also being exploited, and Microsoft fixed it in an out-of-band update released on 10 December 2026. A third one, CVE-2026-145705 ("iis2bleed", HTTP.sys), is fixed by the December 2026 Windows cumulative update.
+>
+> A server is done only when Windows Update offers nothing more: install, reboot, check again, and repeat until the CVE-2026-105519 update is installed. Confirm the KB number for your Windows version in the [Microsoft Security Update Guide](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519).
+>
+> **This tool verifies only the NemesIIS fix.** A `YAMALI` (patched) result says nothing about CVE-2026-105519 or CVE-2026-145705. To list what is still pending, run `.\NemesIISGuard.exe scan --check-updates`; to install it, run `.\NemesIISGuard.exe fix --patch-all --reboot` and repeat after each reboot.
 
 ```powershell
 .\NemesIISGuard.exe
@@ -56,7 +64,7 @@ Remediation requires administrator rights, lists what it is about to do first, a
 | Option | What it does | Reversible? |
 | --- | --- | --- |
 | `--patch` | Installs pending .NET Framework security updates via Windows Update | By uninstalling the update |
-| `--patch-all` | Installs all pending security updates (including iis2bleed and the out-of-band update) | By uninstalling the update |
+| `--patch-all` | Installs all pending security updates, including the ones for CVE-2026-145705 (iis2bleed) and CVE-2026-105519; run it again after each reboot until nothing is pending | By uninstalling the update |
 | `--reboot` | Reboots after 60 seconds if required | Cancel with `shutdown /a` |
 | `--mitigate` | Adds three deny strings to IIS Request Filtering (`aspnet_webadmin`, `winsxs`, `/...`); backs up the IIS configuration first | `--unmitigate` |
 | `--block-iocs` | Blocks known attacker addresses in Windows Firewall | `--unblock-iocs` |
@@ -142,7 +150,7 @@ For remote execution, use your RMM tool, a GPO startup script, or PowerShell rem
 | `--check-updates` | Lists relevant updates pending in Windows Update |
 | `--logs`, `--webroot`, `--temp FOLDER` | Additional log folder, web root, or temp folder |
 | `--apphost FILE` | Inspects an `applicationHost.config` taken from another server, offline |
-| `--max-log-mb N` | Per-log-file size cap for the hunt |
+| `--max-log-mb N` | Total size cap, in MB, for the logs scanned (default 8192) |
 | `--json` | Prints the report to standard output as JSON |
 | `--ascii` | Simplifies Turkish characters (for older consoles) |
 | `--no-save`, `--no-logs`, `--no-elevate`, `--quiet` | Disables report saving, log hunting, the elevation prompt, console output |
