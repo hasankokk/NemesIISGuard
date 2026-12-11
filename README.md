@@ -1,6 +1,6 @@
 # NemesIISGuard
 
-A single-file, dependency-free Windows tool for **CVE-2026-142748 (NemesIIS)** — the unauthenticated remote code execution flaw in classic ASP.NET on IIS. It checks the patch state of a server, hunts for signs of attack, applies remediation steps, and keeps watch continuously.
+A single-file, dependency-free Windows tool for **CVE-2026-105519  CVE-2026-142748 (NemesIIS)** — the unauthenticated remote code execution flaw in classic ASP.NET on IIS. It checks the patch state of a server, hunts for signs of attack, applies remediation steps, and keeps watch continuously.
 
 ```powershell
 .\NemesIISGuard.exe
@@ -169,5 +169,6 @@ Issues and pull requests are welcome — especially results from real IIS server
 ## License
 
 [MIT](LICENSE). Provided as is, with no warranty: you are responsible for what it does on your servers.
-#   N e m e s I I S G u a r d  
+#   N e m e s I I S G u a r d 
+ 
  
